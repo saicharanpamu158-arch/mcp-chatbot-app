@@ -43,3 +43,27 @@ def get_weather(city: str) -> str:
     temperature = weather["current"]["temperature_2m"]
 
     return f"Current temperature in {city}: {temperature}°C"
+
+
+# EXISTING TOOL - CAPITAL INFORMATION
+# No changes to this function
+
+@mcp.tool()
+def get_capital(country: str) -> str:
+    """Get the capital of a country."""
+
+    capitals = {
+        "india": "New Delhi",
+        "usa": "Washington DC",
+        "uk": "London",
+    }
+
+    return capitals.get(country.lower(), "Capital not found")
+
+
+# START MCP SERVER
+# Required for FastAPI to connect using stdio
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")
+
