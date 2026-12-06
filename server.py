@@ -11,6 +11,7 @@ def get_weather(city: str) -> str:
         "hyderabad": "Sunny, 28°C",
         "bangalore": "Cloudy, 24°C",
         "chennai": "Hot, 32°C",
+        "delhi": "Rainy, 22°C",
     }
 
     return weather_data.get(
