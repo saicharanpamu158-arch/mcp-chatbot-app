@@ -1,9 +1,13 @@
+
 import requests
 from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP("Weather Server")
 
+
 # OLD IMPLEMENTATION - HARDCODED WEATHER
+# Keeping this code as comments for reference
+
 # @mcp.tool()
 # def get_weather(city: str) -> str:
 #     weather_data = {
@@ -15,13 +19,15 @@ mcp = FastMCP("Weather Server")
 
 
 # NEW IMPLEMENTATION - LIVE TEMPERATURE
-
 @mcp.tool()
 def get_weather(city: str) -> str:
     """Get current temperature for any city."""
 
-    # Get city coordinates
-    url = f"https://geocoding-api.open-meteo.com/v1/search?name={city}&count=1"
+    # Step 1: Get city coordinates
+    url = (
+        f"https://geocoding-api.open-meteo.com/v1/search"
+        f"?name={city}&count=1"
+    )
 
     location = requests.get(url).json()
 
@@ -31,7 +37,7 @@ def get_weather(city: str) -> str:
     latitude = location["results"][0]["latitude"]
     longitude = location["results"][0]["longitude"]
 
-    # Get current temperature
+    # Step 2: Get current temperature
     url = (
         f"https://api.open-meteo.com/v1/forecast?"
         f"latitude={latitude}&longitude={longitude}"
@@ -66,4 +72,3 @@ def get_capital(country: str) -> str:
 
 if __name__ == "__main__":
     mcp.run(transport="stdio")
-
