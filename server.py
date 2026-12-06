@@ -19,36 +19,62 @@ mcp = FastMCP("Weather Server")
 
 
 # NEW IMPLEMENTATION - LIVE TEMPERATURE
+
 @mcp.tool()
 def get_weather(city: str) -> str:
     """Get current temperature for any city."""
 
-    # Step 1: Get city coordinates
-    url = (
-        f"https://geocoding-api.open-meteo.com/v1/search"
-        f"?name={city}&count=1"
-    )
+    try:
+        # Step 1: Get city coordinates
+        location_url = "https://geocoding-api.open-meteo.com/v1/search"
 
-    location = requests.get(url).json()
+        location_response = requests.get(
+            location_url,
+            params={"name": city, "count": 1},
+            timeout=20
+        )
 
-    if "results" not in location:
-        return "City not found"
+        location_response.raise_for_status()
+        location = location_response.json()
 
-    latitude = location["results"][0]["latitude"]
-    longitude = location["results"][0]["longitude"]
+        if not location.get("results"):
+            return f"City not found: {city}"
 
-    # Step 2: Get current temperature
-    url = (
-        f"https://api.open-meteo.com/v1/forecast?"
-        f"latitude={latitude}&longitude={longitude}"
-        f"&current=temperature_2m"
-    )
+        latitude = location["results"][0]["latitude"]
+        longitude = location["results"][0]["longitude"]
 
-    weather = requests.get(url).json()
+        # Step 2: Get current temperature
+        weather_url = "https://api.open-meteo.com/v1/forecast"
 
-    temperature = weather["current"]["temperature_2m"]
+        weather_response = requests.get(
+            weather_url,
+            params={
+                "latitude": latitude,
+                "longitude": longitude,
+                "current": "temperature_2m"
+            },
+            timeout=20
+        )
 
-    return f"Current temperature in {city}: {temperature}°C"
+        weather_response.raise_for_status()
+        weather = weather_response.json()
+
+        # Step 3: Validate API response
+        if "current" not in weather:
+            return f"Weather API response error: {weather}"
+
+        temperature = weather["current"].get("temperature_2m")
+
+        if temperature is None:
+            return "Current temperature is unavailable."
+
+        return f"Current temperature in {city}: {temperature}°C"
+
+    except requests.RequestException as error:
+        return f"Weather API connection error: {error}"
+
+    except (ValueError, KeyError, TypeError) as error:
+        return f"Weather data processing error: {error}"
 
 
 # EXISTING TOOL - CAPITAL INFORMATION
