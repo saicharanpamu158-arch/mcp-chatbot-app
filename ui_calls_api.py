@@ -2,7 +2,10 @@ import requests
 import streamlit as st
 
 #ui port = docker host port(Left side) : docker container port(Right side)
-API = "http://127.0.0.1:8081"
+#API = "http://127.0.0.1:8081"
+import os
+
+API = os.getenv("BACKEND_URL", "http://127.0.0.1:8081")
 
 #.8501 streamlitui
 #8081: fast api project backend port

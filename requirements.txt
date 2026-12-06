@@ -5,3 +5,4 @@ langchain-ollama
 langchain-core
 pydantic
 requests
+streamlit

@@ -15,9 +15,11 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY project_backend.py .
 COPY models.py .
 COPY server.py .
+COPY ui_calls_api.py .
 
-# 6. Expose backend port
+# 6. Expose backend and frontend ports
 EXPOSE 8000
+EXPOSE 8501
 
-# 7. Start FastAPI using Uvicorn
+# 7. Start FastAPI using Uvicorn by default
 CMD ["uvicorn", "project_backend:app", "--host", "0.0.0.0", "--port", "8000"]
