@@ -10,7 +10,6 @@ from mcp.client.stdio import stdio_client
 
 from models import ChatRequest, ChatResponse
 
-
 # MCP Weather Server Configuration
 SERVERS = {
     "weather": StdioServerParameters(
