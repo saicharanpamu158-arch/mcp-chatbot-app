@@ -3,7 +3,7 @@ import requests
 import streamlit as st
 
 # Backend URL for Render deployment
-API = "https://mcp-chat-backend-d75k.onrender.com"
+API = "https://mcp-chat-app-1-0-3.onrender.com"
 
 # 8501: Streamlit UI port
 # Backend is running on Render port 8000
