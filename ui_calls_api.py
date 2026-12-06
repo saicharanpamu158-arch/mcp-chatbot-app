@@ -1,20 +1,13 @@
-#ui port = docker host port(Left side) : docker container port(Right side)
-#API = "http://127.0.0.1:8081"
-import os
 
 import requests
 import streamlit as st
 
-# UI port = Docker host port : Docker container port
-# API = "http://127.0.0.1:8081"
+# Backend URL for Render deployment
+API = "https://mcp-chat-backend-d75k.onrender.com"
 
-API = os.getenv("BACKEND_URL", "http://127.0.0.1:8081")
+# 8501: Streamlit UI port
+# Backend is running on Render port 8000
 
-#.8501 streamlitui
-#8081: fast api project backend port
-#8000: container port for fast api project backend
-#fastapi port = docker host port(Left side)
-#fast api container port=docker container port(Right side)
 st.title("MCP Chat")
 
 if "history" not in st.session_state:
