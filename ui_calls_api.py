@@ -9,7 +9,7 @@ API = "https://backend-u48d.onrender.com"
 # Backend is running on Render port 8000
 
 st.title("MCP Chat")
-
+st.info("ask only about hyderbad bangalore chennai delhi pune weather")
 if "history" not in st.session_state:
     st.session_state["history"] = []
 
