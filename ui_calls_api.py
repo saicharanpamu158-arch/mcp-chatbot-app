@@ -3,7 +3,7 @@ import requests
 import streamlit as st
 
 # Backend URL for Render deployment
-API = "https://backends-lhw2.onrender.com"
+API = "https://backend-u48d.onrender.com"
 #nothing
 # 8501: Streamlit UI port
 # Backend is running on Render port 8000
